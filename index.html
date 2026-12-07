@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ракурс — навигатор карьерных переходов</title>
+  <style>
+    :root {
+      --bg-page: #f7f6f2;
+      --bg-surface: #ffffff;
+      --ink-primary: #141413;
+      --ink-secondary: #5c5b56;
+      --border-subtle: #e5e3dc;
+      --accent-dark: #141413;
+      --card-lemon: #f6f2c9;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 246, 242, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 20px;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      color: var(--ink-primary);
+    }
+
+    .brand-logo-img {
+      height: 32px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+    }
+
+    .nav-links a {
+      color: var(--ink-secondary);
+      text-decoration: none;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink-primary);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--accent-dark);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 40px;
+    }
+
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      max-width: 780px;
+    }
+
+    .hero p {
+      margin: 0 0 28px;
+      font-size: 18px;
+      color: var(--ink-secondary);
+      max-width: 640px;
+    }
+
+    /* Section */
+    .section {
+      padding: 48px 0;
+    }
+
+    .section-title {
+      margin: 0 0 24px;
+      font-size: 28px;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+    }
+
+    /* Example / Track of calm steps */
+    .case-card {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 24px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      align-items: stretch;
+    }
+
+    .case-meta {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      margin-bottom: 6px;
+    }
+
+    .case-heading {
+      margin: 0 0 20px;
+      font-size: 24px;
+      line-height: 1.25;
+    }
+
+    .metrics-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .metric-box {
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+    }
+
+    .metric-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .metric-val {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .progress-track {
+      height: 6px;
+      border-radius: 999px;
+      background: #eceae2;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #6e56cf;
+      border-radius: 999px;
+    }
+
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+    }
+
+    .step-badge {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f1efe8;
+      color: var(--ink-primary);
+      white-space: nowrap;
+    }
+
+    .calm-track-visual {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      min-height: 360px;
+      background: #e7e5de;
+    }
+
+    .calm-track-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+      display: block;
+    }
+
+    .calm-track-overlay {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 18px;
+      background: #1b1a18;
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+
+    .calm-track-overlay h3 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      line-height: 1.25;
+    }
+
+    .calm-track-overlay p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* Pillars & Portraits */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .pillar-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .pillar-card.lemon {
+      background: var(--card-lemon);
+    }
+
+    .pillar-step {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      margin-bottom: 10px;
+    }
+
+    .pillar-heading {
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
+
+    .pillar-text {
+      margin: 0 0 16px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    .portrait-frame {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #e7e7e3;
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .portrait-frame.anna img {
+      object-position: center 18%;
+    }
+
+    .portrait-frame.dmitry img {
+      object-position: center 18%;
+    }
+
+    .portrait-frame.maria img {
+      object-position: center 20%;
+    }
+
+    .person-caption {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .person-caption strong {
+      color: var(--ink-primary);
+      margin-right: 6px;
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 48px;
+      border-top: 1px solid var(--border-subtle);
+      padding: 28px 0;
+      background: var(--bg-page);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    @media (max-width: 860px) {
+      .case-card,
+      .pillars-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-mark" aria-label="ракурс">
+        <img src="logo.png" alt="ракурс" class="brand-logo-img" />
+      </a>
+      <nav class="nav-links">
+        <a href="#pillars">три опоры</a>
+        <a href="#preview">как это выглядит</a>
+        <a href="#apply">заявка</a>
+      </nav>
+      <a href="#apply" class="btn-primary">оставить заявку →</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <h1>Спокойный переход в смежную роль без потери опоры</h1>
+        <p>Собираем карту сильных сторон, проверяем гипотезы на коротких практиках и переходим в новую роль по понятным шагам.</p>
+        <a href="#preview" class="btn-primary">посмотреть пример разбора →</a>
+      </div>
+    </section>
+
+    <!-- Example & Track of calm steps -->
+    <section id="preview" class="section">
+      <div class="container">
+        <h2 class="section-title">Как это выглядит на практике</h2>
+        <div class="case-card">
+          <div>
+            <div class="case-meta">карта ракурса · пример разбора · неделя 2 из 3</div>
+            <h3 class="case-heading">переход в смежную роль без потери опоры</h3>
+
+            <div class="metrics-row">
+              <div class="metric-box">
+                <div class="metric-top">
+                  <span>переносимые навыки</span>
+                  <span class="metric-val">84%</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width: 84%;"></div>
+                </div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-top">
+                  <span>ясность критериев</span>
+                  <span class="metric-val">90%</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width: 90%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="steps-list">
+              <div class="step-row">
+                <span>1. зафиксированы личные якоря и границы</span>
+                <span class="step-badge">готово</span>
+              </div>
+              <div class="step-row">
+                <span>2. выделены 2–3 соседних направления</span>
+                <span class="step-badge">готово</span>
+              </div>
+              <div class="step-row">
+                <span>3. мини-проба: короткий разбор кейса</span>
+                <span class="step-badge">в процессе</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="calm-track-visual">
+            <img src="photo4.jpg" alt="Трек спокойных шагов" />
+            <div class="calm-track-overlay">
+              <h3>трек спокойных шагов</h3>
+              <p>Отмечайте наблюдения после каждой встречи или мини-задачи: вы ясно видите, что даёт энергию и помогает принять взвешенное решение.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Three pillars & portraits -->
+    <section id="pillars" class="section">
+      <div class="container">
+        <h2 class="section-title">Три опоры и истории участников</h2>
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div>
+              <div class="pillar-step">шаг 01 · опора на опыт</div>
+              <h3 class="pillar-heading">соберите то, что уже работает</h3>
+              <p class="pillar-text">Выделяем сильные стороны и решения, которые приносили результат без перегруза.</p>
+            </div>
+            <div>
+              <div class="portrait-frame anna">
+                <img src="photo2.jpg" alt="Анна" />
+              </div>
+              <div class="person-caption">
+                <strong>Анна, 29</strong>
+                <span>продуктовый маркетолог</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="pillar-card">
+            <div>
+              <div class="pillar-step">шаг 02 · проверка гипотез</div>
+              <h3 class="pillar-heading">сверьте ожидания с реальностью</h3>
+              <p class="pillar-text">Смотрим на задачи новой роли до смены позиции, чтобы избежать случайного выбора.</p>
+            </div>
+            <div>
+              <div class="portrait-frame dmitry">
+                <img src="photo1.jpg" alt="Дмитрий" />
+              </div>
+              <div class="person-caption">
+                <strong>Дмитрий, 34</strong>
+                <span>аналитик данных</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="pillar-card lemon">
+            <div>
+              <div class="pillar-step">шаг 03 · уверенный выбор</div>
+              <h3 class="pillar-heading">решайте спокойно</h3>
+              <p class="pillar-text">Фиксируете выводы после короткой практики и переходите только туда, где уже проверено.</p>
+            </div>
+            <div>
+              <div class="portrait-frame maria">
+                <img src="photo3.jpg" alt="Мария" />
+              </div>
+              <div class="person-caption">
+                <strong>Мария, 31</strong>
+                <span>операционный менеджер</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="apply" class="site-footer">
+    <div class="container footer-inner">
+      <a href="#top" class="brand-mark" aria-label="ракурс">
+        <img src="logo.png" alt="ракурс" class="brand-logo-img" />
+      </a>
+      <div>ракурс · спокойные карьерные решения</div>
+    </div>
+  </footer>
+</body>
+</html>
